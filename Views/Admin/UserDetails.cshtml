@@ -1,0 +1,86 @@
+@model terrain.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "Détails de l'Utilisateur";
+    var reservations = ViewBag.Reservations as List<terrain.Models.Reservation> ?? new List<terrain.Models.Reservation>();
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h1>@Model.FirstName @Model.LastName</h1>
+            <hr>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Informations Personnelles</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Email:</strong> @Model.Email</p>
+                    <p><strong>Téléphone:</strong> @Model.PhoneNumber</p>
+                    <p><strong>Date d'inscription:</strong> @Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Réservations (@reservations.Count)</h5>
+                </div>
+                <div class="card-body">
+                    @if (!reservations.Any())
+                    {
+                        <p class="text-muted">Aucune réservation.</p>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Terrain</th>
+                                        <th>Date</th>
+                                        <th>Heure</th>
+                                        <th>Prix</th>
+                                        <th>Statut</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var res in reservations)
+                                    {
+                                        <tr>
+                                            <td>@res.Terrain?.Name</td>
+                                            <td>@res.ReservationDate.ToString("dd/MM/yyyy")</td>
+                                            <td>@res.StartTime.ToString("hh\\:mm") - @res.EndTime.ToString("hh\\:mm")</td>
+                                            <td>@res.TotalPrice.ToString("C")</td>
+                                            <td>
+                                                @switch (res.Status)
+                                                {
+                                                    case terrain.Models.ReservationStatus.Pending:
+                                                        <span class="badge bg-warning">En attente</span>
+                                                        break;
+                                                    case terrain.Models.ReservationStatus.Confirmed:
+                                                        <span class="badge bg-success">Confirmée</span>
+                                                        break;
+                                                    case terrain.Models.ReservationStatus.Cancelled:
+                                                        <span class="badge bg-danger">Annulée</span>
+                                                        break;
+                                                    case terrain.Models.ReservationStatus.Completed:
+                                                        <span class="badge bg-info">Complétée</span>
+                                                        break;
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <a href="@Url.Action("Users", "Admin")" class="btn btn-secondary">Retour</a>
+            </div>
+        </div>
+    </div>
+</div>

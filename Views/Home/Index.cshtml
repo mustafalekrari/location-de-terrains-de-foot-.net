@@ -1,0 +1,120 @@
+﻿@model IEnumerable<terrain.Models.Terrain>
+
+@{
+    ViewData["Title"] = "Réservez Votre Terrain de Football";
+}
+
+<div class="hero-section">
+    <h1>⚽ Réservez Votre Terrain de Football</h1>
+    <p>Trouvez et réservez les meilleurs terrains de football au Maroc</p>
+    @if (!User.Identity?.IsAuthenticated == true)
+    {
+        <a href="@Url.Action("Register", "Account", new { area = "Identity" })" class="btn btn-light btn-lg" style="margin-right: 10px;">
+            S'inscrire
+        </a>
+        <a href="@Url.Action("Login", "Account", new { area = "Identity" })" class="btn btn-outline-light btn-lg">
+            Se connecter
+        </a>
+    }
+</div>
+
+<div class="stats-section">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="stat-item">
+                <div class="stat-number">@Model.Count()</div>
+                <div class="stat-label">Terrains Disponibles</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Disponibilité</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Satisfaction</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-item">
+                <div class="stat-number">🇲🇦 Maroc</div>
+                <div class="stat-label">Couverture</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <h2 class="mb-4">Nos Terrains</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            <h4>Aucun terrain disponible pour le moment</h4>
+            <p>Revenez bientôt !</p>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var terrain in Model)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card terrain-card h-100">
+                        <div class="terrain-card-header">
+                            <h5>@terrain.Name</h5>
+                            <small>@terrain.Location</small>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">@terrain.Description</p>
+                            <div class="mb-3">
+                                <span class="location-badge">📍 @terrain.Location</span>
+                                <span class="capacity-badge">👥 @terrain.Capacity pers.</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="price-badge">@terrain.PricePerHour.ToString("F2") د.م./h</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-top">
+                            @if (User.Identity?.IsAuthenticated == true)
+                            {
+                                <a href="@Url.Action("Create", "Reservations", new { terrainId = terrain.Id })" class="btn btn-reserve w-100 mb-2">
+                                    ✓ Réserver Maintenant
+                                </a>
+                            }
+                            else
+                            {
+                                <a href="@Url.Action("Login", "Account", new { area = "Identity" })" class="btn btn-outline-primary w-100 mb-2">
+                                    Se connecter pour réserver
+                                </a>
+                            }
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <div class="admin-buttons">
+                                    <a href="@Url.Action("Edit", "Terrains", new { id = terrain.Id })" class="btn btn-sm btn-warning flex-grow-1">
+                                        ✏️ Modifier
+                                    </a>
+                                    <a href="@Url.Action("Delete", "Terrains", new { id = terrain.Id })" class="btn btn-sm btn-danger flex-grow-1">
+                                        🗑️ Supprimer
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="mt-5 text-center">
+            <a href="@Url.Action("Create", "Terrains")" class="btn btn-success btn-lg">
+                ➕ Ajouter un Nouveau Terrain
+            </a>
+        </div>
+    }
+</div>

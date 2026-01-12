@@ -1,0 +1,73 @@
+@model terrain.Controllers.DashboardStats
+
+@{
+    ViewData["Title"] = "Tableau de Bord Admin";
+}
+
+<div class="container mt-5">
+    <h1>Tableau de Bord Administrateur</h1>
+    <hr>
+
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5 class="card-title">Terrains</h5>
+                    <h2>@Model.TotalTerrains</h2>
+                </div>
+                <div class="card-footer">
+                    <a href="@Url.Action("Index", "Home")" class="text-white text-decoration-none">Voir les terrains →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5 class="card-title">Utilisateurs</h5>
+                    <h2>@Model.TotalUsers</h2>
+                </div>
+                <div class="card-footer">
+                    <a href="@Url.Action("Users", "Admin")" class="text-white text-decoration-none">Gérer les utilisateurs →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card text-white bg-info">
+                <div class="card-body">
+                    <h5 class="card-title">Réservations</h5>
+                    <h2>@Model.TotalReservations</h2>
+                </div>
+                <div class="card-footer">
+                    <a href="@Url.Action("Reservations", "Admin")" class="text-white text-decoration-none">Gérer les réservations →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card text-white bg-warning">
+                <div class="card-body">
+                    <h5 class="card-title">En Attente</h5>
+                    <h2>@Model.PendingReservations</h2>
+                </div>
+                <div class="card-footer">
+                    <a href="@Url.Action("Reservations", "Admin")" class="text-white text-decoration-none">À valider →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Revenu Total</h5>
+                </div>
+                <div class="card-body">
+                    <h3 class="text-success">@Model.TotalRevenue.ToString("F2") د.م.</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+@model terrain.Models.Terrain
+
+@{
+    ViewData["Title"] = "Supprimer le Terrain";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h1>Supprimer: @Model.Name</h1>
+            <hr>
+
+            <div class="alert alert-warning">
+                <strong>Attention!</strong> Êtes-vous sûr de vouloir supprimer ce terrain? Cette action ne peut pas être annulée.
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <p><strong>Nom:</strong> @Model.Name</p>
+                    <p><strong>Localisation:</strong> @Model.Location</p>
+                    <p><strong>Prix par heure:</strong> @Model.PricePerHour.ToString("C")</p>
+                    <p><strong>Capacité:</strong> @Model.Capacity personnes</p>
+                </div>
+            </div>
+
+            <form method="post" asp-action="DeleteConfirmed">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger">Supprimer</button>
+                    <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">Annuler</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

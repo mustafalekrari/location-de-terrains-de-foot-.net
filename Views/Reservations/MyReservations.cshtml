@@ -1,0 +1,66 @@
+@model IEnumerable<terrain.Models.Reservation>
+
+@{
+    ViewData["Title"] = "Mes Réservations";
+}
+
+<div class="container mt-5">
+    <h1>Mes Réservations</h1>
+    <hr>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Vous n'avez pas encore de réservations. <a href="@Url.Action("Index", "Home")">Réserver maintenant</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Terrain</th>
+                        <th>Date</th>
+                        <th>Heure</th>
+                        <th>Prix</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var reservation in Model)
+                    {
+                        <tr>
+                            <td>@reservation.Terrain?.Name</td>
+                            <td>@reservation.ReservationDate.ToString("dd/MM/yyyy")</td>
+                            <td>@reservation.StartTime.ToString("hh\\:mm") - @reservation.EndTime.ToString("hh\\:mm")</td>
+                            <td>@reservation.TotalPrice.ToString("F2") د.م.</td>
+                            <td>
+                                @switch (reservation.Status)
+                                {
+                                    case terrain.Models.ReservationStatus.Pending:
+                                        <span class="badge bg-warning">En attente</span>
+                                        break;
+                                    case terrain.Models.ReservationStatus.Confirmed:
+                                        <span class="badge bg-success">Confirmée</span>
+                                        break;
+                                    case terrain.Models.ReservationStatus.Cancelled:
+                                        <span class="badge bg-danger">Annulée</span>
+                                        break;
+                                    case terrain.Models.ReservationStatus.Completed:
+                                        <span class="badge bg-info">Complétée</span>
+                                        break;
+                                }
+                            </td>
+                            <td>
+                                <a href="@Url.Action("Receipt", "Reservations", new { id = reservation.Id })" class="btn btn-sm btn-info">Voir</a>
+                                <a href="@Url.Action("DownloadReceipt", "Reservations", new { id = reservation.Id })" class="btn btn-sm btn-primary">Télécharger</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

@@ -1,0 +1,70 @@
+@model IEnumerable<terrain.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Panier";
+    var total = ViewBag.Total as decimal? ?? 0;
+}
+
+<div class="container mt-5">
+    <h1>Mon Panier</h1>
+    <hr>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            <p>Votre panier est vide.</p>
+            <p>Nombre d'articles: @(Model?.Count() ?? 0)</p>
+            <a href="@Url.Action("Index", "Home")">Continuer vos réservations</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Terrain</th>
+                        <th>Date</th>
+                        <th>Heure</th>
+                        <th>Prix</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.TerrainName</td>
+                            <td>@item.ReservationDate.ToString("dd/MM/yyyy")</td>
+                            <td>@item.StartTime.ToString("hh\\:mm") - @item.EndTime.ToString("hh\\:mm")</td>
+                            <td>@item.TotalPrice.ToString("F2") د.م.</td>
+                            <td>
+                                <a href="@Url.Action("RemoveFromCart", "Reservations", new { terrainId = item.TerrainId })" class="btn btn-sm btn-danger">
+                                    Supprimer
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-6 offset-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Résumé</h5>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-3">
+                            <strong>Total:</strong>
+                            <strong class="text-success">@total.ToString("F2") د.م.</strong>
+                        </div>
+                        <form method="post" asp-action="Checkout">
+                            <button type="submit" class="btn btn-success w-100">Valider la Commande</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,34 @@
+@model terrain.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "Supprimer l'Utilisateur";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h1>Supprimer: @Model.FirstName @Model.LastName</h1>
+            <hr>
+
+            <div class="alert alert-danger">
+                <strong>Attention!</strong> Êtes-vous sûr de vouloir supprimer cet utilisateur? Cette action ne peut pas être annulée.
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <p><strong>Nom:</strong> @Model.FirstName @Model.LastName</p>
+                    <p><strong>Email:</strong> @Model.Email</p>
+                    <p><strong>Téléphone:</strong> @Model.PhoneNumber</p>
+                </div>
+            </div>
+
+            <form method="post" asp-action="DeleteUserConfirmed">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger">Supprimer</button>
+                    <a href="@Url.Action("Users", "Admin")" class="btn btn-secondary">Annuler</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

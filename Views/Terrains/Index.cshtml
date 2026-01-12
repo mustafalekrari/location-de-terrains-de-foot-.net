@@ -1,0 +1,71 @@
+@model IEnumerable<terrain.Models.Terrain>
+
+@{
+    ViewData["Title"] = "Gestion des Terrains";
+}
+
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1>Gestion des Terrains</h1>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="@Url.Action("Create", "Terrains")" class="btn btn-primary">
+                ➕ Ajouter un Terrain
+            </a>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Aucun terrain disponible. <a href="@Url.Action("Create", "Terrains")">Ajouter un terrain</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Localisation</th>
+                        <th>Capacité</th>
+                        <th>Prix/h</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var terrain in Model)
+                    {
+                        <tr>
+                            <td>@terrain.Name</td>
+                            <td>@terrain.Location</td>
+                            <td>@terrain.Capacity personnes</td>
+                            <td>@terrain.PricePerHour.ToString("F2") د.م.</td>
+                            <td>
+                                @if (terrain.IsActive)
+                                {
+                                    <span class="badge bg-success">Actif</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Inactif</span>
+                                }
+                            </td>
+                            <td>
+                                <a href="@Url.Action("Edit", "Terrains", new { id = terrain.Id })" class="btn btn-sm btn-warning">
+                                    ✏️ Modifier
+                                </a>
+                                <a href="@Url.Action("Delete", "Terrains", new { id = terrain.Id })" class="btn btn-sm btn-danger">
+                                    🗑️ Supprimer
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

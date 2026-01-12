@@ -1,0 +1,91 @@
+@model terrain.Models.Reservation
+
+@{
+    ViewData["Title"] = "Détails de la Réservation";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h1>Réservation #@Model.Id</h1>
+            <hr>
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Client</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>@Model.User?.FirstName @Model.User?.LastName</strong></p>
+                            <p>Email: @Model.User?.Email</p>
+                            <p>Téléphone: @Model.User?.PhoneNumber</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Statut</h5>
+                        </div>
+                        <div class="card-body">
+                            @switch (Model.Status)
+                            {
+                                case terrain.Models.ReservationStatus.Pending:
+                                    <span class="badge bg-warning" style="font-size: 1rem;">En attente</span>
+                                    break;
+                                case terrain.Models.ReservationStatus.Confirmed:
+                                    <span class="badge bg-success" style="font-size: 1rem;">Confirmée</span>
+                                    break;
+                                case terrain.Models.ReservationStatus.Cancelled:
+                                    <span class="badge bg-danger" style="font-size: 1rem;">Annulée</span>
+                                    break;
+                                case terrain.Models.ReservationStatus.Completed:
+                                    <span class="badge bg-info" style="font-size: 1rem;">Complétée</span>
+                                    break;
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Détails de la Réservation</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Terrain:</strong> @Model.Terrain?.Name</p>
+                    <p><strong>Localisation:</strong> @Model.Terrain?.Location</p>
+                    <p><strong>Date:</strong> @Model.ReservationDate.ToString("dd/MM/yyyy")</p>
+                    <p><strong>Heure:</strong> @Model.StartTime.ToString("hh\\:mm") - @Model.EndTime.ToString("hh\\:mm")</p>
+                    <p><strong>Durée:</strong> @((Model.EndTime - Model.StartTime).TotalHours) heures</p>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Tarification</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Prix par heure:</strong> @Model.Terrain?.PricePerHour.ToString("F2") د.م.</p>
+                    <h5><strong>Total:</strong> <span class="text-success">@Model.TotalPrice.ToString("F2") د.م.</span></h5>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                @if (Model.Status == terrain.Models.ReservationStatus.Pending)
+                {
+                    <form method="post" asp-action="ConfirmReservation" style="display:inline;">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <button type="submit" class="btn btn-success">Valider</button>
+                    </form>
+                }
+                <form method="post" asp-action="CancelReservation" style="display:inline;">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <button type="submit" class="btn btn-danger">Annuler</button>
+                </form>
+                <a href="@Url.Action("Reservations", "Admin")" class="btn btn-secondary">Retour</a>
+            </div>
+        </div>
+    </div>
+</div>

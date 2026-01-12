@@ -1,0 +1,405 @@
+/* Football Theme - Morocco Coverage */
+
+:root {
+    --primary-green: #1a7c3a;
+    --secondary-green: #2d9d4f;
+    --accent-red: #c60c30;
+    --accent-gold: #ffc400;
+    --dark-bg: #0f1419;
+    --light-bg: #f5f5f5;
+    --text-dark: #1a1a1a;
+    --text-light: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    background: linear-gradient(135deg, #0f1419 0%, #1a2332 50%, #0f1419 100%);
+    background-attachment: fixed;
+    color: var(--text-dark);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+}
+
+/* Header & Navigation */
+header {
+    background: linear-gradient(90deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+    box-shadow: 0 4px 15px rgba(26, 124, 58, 0.3);
+    border-bottom: 3px solid var(--accent-gold);
+}
+
+.navbar {
+    background: linear-gradient(90deg, var(--primary-green) 0%, var(--secondary-green) 100%) !important;
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--text-light) !important;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar-brand::before {
+    content: "⚽";
+    font-size: 1.5rem;
+}
+
+.navbar-nav .nav-link {
+    color: var(--text-light) !important;
+    font-weight: 500;
+    margin: 0 10px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent-gold);
+    transition: width 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover::after {
+    width: 100%;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--accent-gold) !important;
+}
+
+/* Main Container */
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+    color: var(--text-light);
+    padding: 80px 20px;
+    text-align: center;
+    margin: -30px -30px 40px -30px;
+    border-radius: 15px 15px 0 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 20% 50%, rgba(255, 196, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(198, 12, 48, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.hero-section h1 {
+    font-size: 3.5em;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.hero-section p {
+    font-size: 1.4em;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-section .btn {
+    margin: 0 10px;
+    font-weight: bold;
+    padding: 12px 30px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.hero-section .btn-light {
+    background: var(--accent-gold);
+    color: var(--primary-green);
+    border: none;
+}
+
+.hero-section .btn-light:hover {
+    background: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.hero-section .btn-outline-light {
+    border: 2px solid var(--accent-gold);
+    color: var(--accent-gold);
+}
+
+.hero-section .btn-outline-light:hover {
+    background: var(--accent-gold);
+    color: var(--primary-green);
+    transform: translateY(-3px);
+}
+
+/* Stats Section */
+.stats-section {
+    background: linear-gradient(135deg, rgba(26, 124, 58, 0.1) 0%, rgba(45, 157, 79, 0.1) 100%);
+    padding: 40px;
+    border-radius: 15px;
+    margin-bottom: 40px;
+    border-left: 5px solid var(--primary-green);
+}
+
+.stat-item {
+    text-align: center;
+    padding: 20px;
+}
+
+.stat-number {
+    font-size: 2.8em;
+    font-weight: bold;
+    color: var(--primary-green);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.stat-label {
+    color: var(--secondary-green);
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+/* Terrain Cards */
+.terrain-card {
+    transition: all 0.3s ease;
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    height: 100%;
+}
+
+.terrain-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 15px 40px rgba(26, 124, 58, 0.3);
+}
+
+.terrain-card-header {
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+    color: var(--text-light);
+    padding: 20px;
+    position: relative;
+}
+
+.terrain-card-header::before {
+    content: '⚽';
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    font-size: 1.5rem;
+    opacity: 0.3;
+}
+
+.terrain-card-header h5 {
+    margin: 0;
+    font-weight: bold;
+    font-size: 1.3em;
+}
+
+.terrain-card-header small {
+    opacity: 0.9;
+}
+
+.price-badge {
+    background: linear-gradient(135deg, var(--accent-gold) 0%, #ffb300 100%);
+    color: var(--primary-green);
+    padding: 12px 18px;
+    border-radius: 50px;
+    font-size: 1.2em;
+    font-weight: bold;
+    display: inline-block;
+    box-shadow: 0 4px 10px rgba(255, 196, 0, 0.3);
+}
+
+.capacity-badge, .location-badge {
+    background: var(--secondary-green);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    margin-right: 8px;
+    display: inline-block;
+}
+
+.location-badge {
+    background: var(--accent-red);
+}
+
+.btn-reserve {
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+    border: none;
+    color: white;
+    font-weight: bold;
+    padding: 12px 30px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(26, 124, 58, 0.3);
+}
+
+.btn-reserve:hover {
+    transform: scale(1.05);
+    color: white;
+    box-shadow: 0 6px 20px rgba(26, 124, 58, 0.5);
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--primary-green);
+    color: var(--primary-green);
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary-green);
+    border-color: var(--primary-green);
+    color: white;
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(90deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+    color: var(--text-light);
+    padding: 8px 0;
+    margin-top: 30px;
+    border-top: 2px solid var(--accent-gold);
+    width: 100%;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+footer a {
+    color: var(--accent-gold);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+footer a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* Buttons */
+.btn-success {
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+    border: none;
+    box-shadow: 0 4px 10px rgba(26, 124, 58, 0.3);
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, var(--secondary-green) 0%, var(--primary-green) 100%);
+    box-shadow: 0 6px 20px rgba(26, 124, 58, 0.5);
+}
+
+.btn-warning {
+    background: var(--accent-gold);
+    border: none;
+    color: var(--primary-green);
+    font-weight: bold;
+}
+
+.btn-warning:hover {
+    background: #ffb300;
+    color: var(--primary-green);
+}
+
+.btn-danger {
+    background: var(--accent-red);
+    border: none;
+}
+
+.btn-danger:hover {
+    background: #a00a25;
+}
+
+/* Forms */
+.form-control, .form-select {
+    border: 2px solid var(--primary-green);
+    border-radius: 10px;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--secondary-green);
+    box-shadow: 0 0 0 0.2rem rgba(26, 124, 58, 0.25);
+}
+
+/* Alerts */
+.alert-success {
+    background: linear-gradient(135deg, rgba(26, 124, 58, 0.1) 0%, rgba(45, 157, 79, 0.1) 100%);
+    border-left: 4px solid var(--primary-green);
+    color: var(--primary-green);
+}
+
+.alert-info {
+    background: linear-gradient(135deg, rgba(26, 124, 58, 0.1) 0%, rgba(45, 157, 79, 0.1) 100%);
+    border-left: 4px solid var(--secondary-green);
+    color: var(--primary-green);
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, rgba(198, 12, 48, 0.1) 0%, rgba(198, 12, 48, 0.1) 100%);
+    border-left: 4px solid var(--accent-red);
+    color: var(--accent-red);
+}
+
+/* Tables */
+table {
+    border-collapse: collapse;
+}
+
+table thead {
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+    color: white;
+}
+
+table tbody tr:hover {
+    background: rgba(26, 124, 58, 0.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 2em;
+    }
+
+    .hero-section p {
+        font-size: 1em;
+    }
+
+    .stat-number {
+        font-size: 2em;
+    }
+
+    .container {
+        padding: 15px;
+    }
+}
